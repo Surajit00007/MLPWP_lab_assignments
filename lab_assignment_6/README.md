@@ -62,27 +62,7 @@ lab_assignment_6/
 
 ---
 
-## 3. Functional Testing Results (TC01 - TC13)
-
-| Test ID | Test Description | Input / Action | Expected Result | Actual Result | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC01** | Load face dataset | `utils.get_data()` | 400 images loaded, shape $(112, 92, 1)$ | 400 images, shape $(112, 92, 1)$ loaded | **PASS** |
-| **TC02** | Generate positive pairs | Same-class images | Label = 1.0 | 400 pairs with Label = 1.0 | **PASS** |
-| **TC03** | Generate negative pairs | Different-class images | Label = 0.0 | 400 pairs with Label = 0.0 | **PASS** |
-| **TC04** | Generate feature vectors | Input face tensor | 128-dimensional vector produced | Shape $(128,)$ float32 vector | **PASS** |
-| **TC05** | Calculate Euclidean distance | Vector pair $(v_1, v_2)$ | Single distance score per image pair | Distance calculated correctly | **PASS** |
-| **TC06** | Train Siamese model | 15 Epochs, batch size 128 | Loss & accuracy recorded, `.h5` saved | `siamese_nn.h5` saved successfully | **PASS** |
-| **TC07** | Detect a face | Face portrait | Verified Haar Cascade bounding box generated | Bounding box $(x, y, w, h)$ returned | **PASS** |
-| **TC08** | Register a new user | Face embedding & user info | Record stored in database | User record and vector saved in SQLite | **PASS** |
-| **TC09** | Recognise registered user | Registered user image | User recognised successfully ($d < T$) | User identified ($d=0.0034 < T$) | **PASS** |
-| **TC10** | Test an unknown user | Unregistered face image | Unknown user displayed ($d \ge T$) | Unknown user displayed ($d=3.506 \ge T$) | **PASS** |
-| **TC11** | No face in webcam frame | Blank / uniform frame | Appropriate message displayed | Zero faces detected, message shown | **PASS** |
-| **TC12** | Multiple faces in frame | Dual-face stitched frame | System handles multiple detections | Both faces detected and boxed | **PASS** |
-| **TC13** | Reject repetitive pattern | Wall-like repeating pattern | No face box is returned | Pattern rejected by dual-cascade verification | **PASS** |
-
----
-
-## 4. Live Webcam Recognition Result
+## 3. Live Webcam Recognition Result
 
 The GUI recognized the enrolled face during a live webcam test. At a threshold of **0.70**, the observed distance was **0.68**, so the enrolled user was recognized and displayed with a green bounding box.
 
