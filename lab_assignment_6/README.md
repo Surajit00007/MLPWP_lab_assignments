@@ -61,84 +61,7 @@ lab_assignment_6/
 
 ---
 
-## 3. Installation & Setup
-
-1. **Clone or navigate to the project directory:**
-   ```bash
-   cd lab_assignment_6
-   ```
-
-2. **Activate Python Virtual Environment (or install dependencies):**
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *Required packages: `numpy<2.0.0`, `tensorflow>=2.13.0`, `opencv-python>=4.8.0`, `matplotlib`, `scikit-learn`, `pillow`.*
-
-3. **Verify or download the AT&T Faces Dataset:**
-   ```bash
-   python download_dataset.py
-   ```
-
----
-
-## 4. Execution Guide
-
-### Option A: Run the Unified GUI Application
-Launch the complete application providing all 6 functionalities:
-```bash
-python app.py
-```
-
-### Option B: Run the Full End-to-End Pipeline Script
-Executes the entire implementation pipeline (Tasks 1 through 9 and test cases TC01–TC13) in sequence:
-```bash
-python run_all.py
-```
-
-### Option C: Open and Run the Jupyter Notebook
-Open the interactive step-by-step notebook in JupyterLab, VS Code, or Jupyter Notebook:
-```bash
-jupyter notebook Lab_Assignment_06_Siamese_Face_Recognition.ipynb
-```
-**Features:**
-- **Tab 1 (Home):** System overview and registered user counter.
-- **Tab 2 (Register User):** Live webcam enrollment or file upload.
-- **Tab 3 (Face Recognition):** Real-time webcam authentication with customizable threshold slider.
-- **Tab 4 (View Users):** Searchable table showing all enrolled users and photo paths.
-- **Tab 5 (Delete User):** Record deletion with confirmation prompt.
-- **Option 6 (Exit):** Clean shutdown and webcam resource release.
-
-### Option B: Retrain the Siamese Neural Network
-Train the shared CNN extractor and Siamese model:
-```bash
-python siamese_nn.py
-```
-Saves model weights to `models/siamese_nn.h5` and visualizes training in `models/training_history.png`.
-
-### Option C: User Enrolment (CLI)
-```bash
-python onboarding.py <user_id> <user_name>
-```
-
-### Option D: Real-Time Recognition (CLI)
-```bash
-python face_recognition_system.py
-```
-
-### Option E: Run Full Demonstration
-Executes the mandatory 4-scenario demonstration and writes annotated output images to `demo_results/`:
-```bash
-python demo.py
-```
-
-### Option F: Run Test Cases (TC01 - TC13)
-```bash
-python test_cases/test_modules.py
-```
-
----
-
-## 5. Functional Testing Results (TC01 - TC13)
+## 3. Functional Testing Results (TC01 - TC13)
 
 | Test ID | Test Description | Input / Action | Expected Result | Actual Result | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -158,7 +81,7 @@ python test_cases/test_modules.py
 
 ---
 
-## 6. Live Webcam Recognition Result
+## 4. Live Webcam Recognition Result
 
 The GUI recognized the enrolled face during a live webcam test. At a threshold of **0.70**, the observed distance was **0.68**, so the enrolled user was recognized and displayed with a green bounding box.
 
