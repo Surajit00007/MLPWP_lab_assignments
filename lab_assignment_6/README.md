@@ -41,7 +41,8 @@ lab_assignment_6/
 ├── registered_users/              # Stored facial thumbnails of enrolled users
 ├── demo_results/                  # Visual output images from system demonstration
 ├── screenshots/
-│   └── face-recognition-result.png # Local webcam recognition result
+│   ├── face-recognition-result.png # Local webcam recognition result
+│   └── registered-user-montage.png # Six-angle enrollment samples
 │
 ├── utils.py
 ├── siamese_nn.py
@@ -86,3 +87,9 @@ lab_assignment_6/
 The GUI recognized the enrolled face during a live webcam test. At a threshold of **0.70**, the observed distance was **0.68**, so the enrolled user was recognized and displayed with a green bounding box.
 
 ![Live webcam recognition result](screenshots/face-recognition-result.png)
+
+### Six-Angle Enrollment Montage
+
+The montage below shows the six reference samples captured during user registration.
+
+![Six-angle registration montage](screenshots/registered-user-montage.png)
