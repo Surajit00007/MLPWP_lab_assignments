@@ -4,7 +4,8 @@ face_detection.py - Face Detection using OpenCV (Viola-Jones Method)
 =============================================================================
 Purpose:
   This module detects faces in webcam frames or images using OpenCV's
-  pre-trained Haar Cascade Classifier ('haarcascade_frontalface_default.xml').
+  two pre-trained Haar Cascade Classifiers; a face is accepted only when their
+  bounding boxes agree.
   
 How it works:
   1. Input frame is converted to grayscale.
@@ -38,11 +39,11 @@ import numpy as np
 # Model input dimensions (Height=112, Width=92)
 FACE_HEIGHT = 112
 FACE_WIDTH = 92
+FACE_CASCADE_MIN_IOU = 0.35
 
 
-def get_cascade_path():
+def get_cascade_path(cascade_filename="haarcascade_frontalface_default.xml"):
     """Locates the pre-installed Haar Cascade XML file from OpenCV."""
-    cascade_filename = "haarcascade_frontalface_default.xml"
     if hasattr(cv2, 'data') and hasattr(cv2.data, 'haarcascades'):
         standard_path = os.path.join(cv2.data.haarcascades, cascade_filename)
         if os.path.exists(standard_path):
@@ -56,12 +57,30 @@ def get_cascade_path():
 
 
 def load_face_detector():
-    """Loads and returns the Haar Cascade face detector classifier."""
-    cascade_path = get_cascade_path()
-    detector = cv2.CascadeClassifier(cascade_path)
-    if detector.empty():
-        raise RuntimeError(f"Could not load Haar Cascade XML from: {cascade_path}")
-    return detector
+    """Loads independent Haar cascades used to verify face detections."""
+    cascade_files = (
+        "haarcascade_frontalface_alt.xml",
+        "haarcascade_frontalface_alt2.xml",
+    )
+    detectors = []
+    for cascade_file in cascade_files:
+        cascade_path = get_cascade_path(cascade_file)
+        detector = cv2.CascadeClassifier(cascade_path)
+        if detector.empty():
+            raise RuntimeError(f"Could not load Haar Cascade XML from: {cascade_path}")
+        detectors.append(detector)
+    return tuple(detectors)
+
+
+def _bbox_iou(first, second):
+    """Returns the intersection-over-union of two (x, y, width, height) boxes."""
+    x1 = max(first[0], second[0])
+    y1 = max(first[1], second[1])
+    x2 = min(first[0] + first[2], second[0] + second[2])
+    y2 = min(first[1] + first[3], second[1] + second[3])
+    intersection = max(0, x2 - x1) * max(0, y2 - y1)
+    union = first[2] * first[3] + second[2] * second[3] - intersection
+    return intersection / union if union else 0.0
 
 
 def detect_faces(frame, detector=None, scale_factor=1.1, min_neighbors=5, min_size=(40, 40)):
@@ -71,9 +90,16 @@ def detect_faces(frame, detector=None, scale_factor=1.1, min_neighbors=5, min_si
     Returns:
       bboxes: A list of bounding boxes [(x, y, w, h), ...]
       gray_frame: Grayscale version of the frame
+
+    When using the detector returned by load_face_detector(), a box is returned
+    only when both cascades agree on its location.
     """
     if detector is None:
-        detector = load_face_detector()
+        detectors = load_face_detector()
+    elif isinstance(detector, tuple):
+        detectors = detector
+    else:
+        detectors = (detector,)
 
     # Step 1: Convert frame to grayscale for face detection
     if len(frame.shape) == 3:
@@ -81,21 +107,31 @@ def detect_faces(frame, detector=None, scale_factor=1.1, min_neighbors=5, min_si
     else:
         gray_frame = frame
 
-    # Step 2: Detect faces using Viola-Jones multi-scale search
-    detected = detector.detectMultiScale(
-        gray_frame,
-        scaleFactor=scale_factor,
-        minNeighbors=min_neighbors,
-        minSize=min_size,
-        flags=cv2.CASCADE_SCALE_IMAGE
-    )
+    # Step 2: Require agreement between independent Viola-Jones cascades.
+    bboxes = []
+    for detector_index, face_detector in enumerate(detectors):
+        detected = face_detector.detectMultiScale(
+            gray_frame,
+            scaleFactor=scale_factor,
+            minNeighbors=min_neighbors,
+            minSize=min_size,
+            flags=cv2.CASCADE_SCALE_IMAGE
+        )
+        if isinstance(detected, tuple):
+            detected_boxes = []
+        elif isinstance(detected, np.ndarray):
+            detected_boxes = detected.tolist()
+        else:
+            detected_boxes = list(detected)
 
-    if isinstance(detected, tuple):
-        bboxes = []
-    elif isinstance(detected, np.ndarray):
-        bboxes = detected.tolist()
-    else:
-        bboxes = list(detected)
+        if detector_index == 0:
+            bboxes = detected_boxes
+        else:
+            bboxes = [
+                bbox for bbox in bboxes
+                if any(_bbox_iou(bbox, candidate) >= FACE_CASCADE_MIN_IOU
+                       for candidate in detected_boxes)
+            ]
 
     return bboxes, gray_frame
 

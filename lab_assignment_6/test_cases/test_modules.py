@@ -1,6 +1,6 @@
 """
 =============================================================================
-test_modules.py - Functional Unit Tests for TC01 to TC12
+test_modules.py - Functional Unit Tests for TC01 to TC13
 =============================================================================
 Purpose:
   Automated testing suite covering every test case specified in Section 6
@@ -17,6 +17,7 @@ Purpose:
     - TC10: Test an unknown user (Unknown user displayed with distance >= threshold)
     - TC11: No face in frame (Zero faces detected message displayed)
     - TC12: Multiple faces in frame (System processes multiple face boxes)
+    - TC13: Reject repetitive wall patterns as faces
 =============================================================================
 """
 
@@ -183,9 +184,26 @@ class Lab06TestSuite(unittest.TestCase):
         self.assertGreaterEqual(len(boxes), 2)
         print(f"[PASS] TC12: Multiple faces detected and processed: {len(boxes)} faces.")
 
+    def test_TC13_reject_repetitive_pattern_as_face(self):
+        """TC13: Repetitive wall-like patterns are not accepted as faces."""
+        pattern = np.full((480, 640), 180, dtype=np.uint8)
+        step = 48
+        for y in range(step // 2, pattern.shape[0], step):
+            for x in range(step // 2, pattern.shape[1], step):
+                cv2.circle(pattern, (x, y), step // 3, (40,), 2)
+                cv2.circle(pattern, (x - step // 9, y - step // 12), step // 18, (220,), -1)
+                cv2.circle(pattern, (x + step // 9, y - step // 12), step // 18, (220,), -1)
+                cv2.ellipse(pattern, (x, y + step // 10), (step // 8, step // 10),
+                            0, 0, 180, (220,), 2)
+
+        detector = face_detection.load_face_detector()
+        boxes, _ = face_detection.detect_faces(pattern, detector)
+        self.assertEqual(boxes, [])
+        print("[PASS] TC13: Repetitive wall-like pattern rejected.")
+
 
 if __name__ == "__main__":
     print("=" * 65)
-    print("  RUNNING FUNCTIONAL TEST SUITE (TC01 - TC12)")
+    print("  RUNNING FUNCTIONAL TEST SUITE (TC01 - TC13)")
     print("=" * 65)
     unittest.main(verbosity=2)

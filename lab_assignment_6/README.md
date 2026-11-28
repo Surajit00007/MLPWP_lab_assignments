@@ -14,14 +14,14 @@ The project follows the mandatory modular architecture specified in the assignme
 | `run_all.py` | Single-command Python runner script that executes the complete implementation pipeline end-to-end (Steps 1 to 10). |
 | `utils.py` | Dataset loading, grayscale preprocessing ($112 \times 92 \times 1$), balanced positive/negative pair generation, CNN architecture definition, Euclidean distance, and contrastive loss function. |
 | `siamese_nn.py` | Construction of Siamese Functional API model, compilation with Adam and custom accuracy, model training loop, saving `models/siamese_nn.h5` and `models/feature_extractor.h5`, and plotting loss/accuracy curves. |
-| `face_detection.py` | Viola–Jones face detection using OpenCV's Haar Cascade Classifier (`haarcascade_frontalface_default.xml`), face cropping, bounding box rendering, and normalization. |
+| `face_detection.py` | Viola–Jones face detection using two independent OpenCV Haar cascades; detections are accepted only when both classifiers agree. Also handles face cropping, bounding box rendering, and normalization. |
 | `database.py` | Persistent storage using SQLite (`registered_users.db`) for user IDs, names, 128-dimensional embedding vectors, photos, and timestamps. |
 | `onboarding.py` | User registration module: captures reference face images from webcam or files, extracts 128-d embeddings using the trained shared CNN, and persists user records. |
 | `face_recognition_system.py` | Real-time face recognition and authentication engine: extracts live embeddings, computes Euclidean distances against registered users, applies decision thresholding, and draws real-time bounding boxes. |
 | `app.py` | Unified graphical user interface (GUI) with 6 core options: Home, Register User, Face Recognition, View Registered Users, Delete User, and Exit. |
 | `download_dataset.py` | Automated downloader and extractor for the AT&T Database of Faces (40 subjects, 400 images). |
 | `demo.py` | Automated demonstration script covering all 4 required evaluation scenarios (two registered users, verification, unknown person, and no-face condition). |
-| `test_cases/test_modules.py`| Automated test suite verifying all 12 test cases (**TC01 - TC12**). |
+| `test_cases/test_modules.py`| Automated test suite verifying all 13 test cases (**TC01 - TC13**). |
 
 ---
 
@@ -40,6 +40,8 @@ lab_assignment_6/
 │
 ├── registered_users/              # Stored facial thumbnails of enrolled users
 ├── demo_results/                  # Visual output images from system demonstration
+├── screenshots/
+│   └── face-recognition-result.png # Local webcam recognition result
 │
 ├── utils.py
 ├── siamese_nn.py
@@ -53,7 +55,7 @@ lab_assignment_6/
 ├── requirements.txt
 ├── README.md
 └── test_cases/
-    ├── test_modules.py            # TC01 - TC12 automated validation suite
+    ├── test_modules.py            # TC01 - TC13 automated validation suite
     └── eval_threshold.py          # Decision threshold optimization utility
 ```
 
@@ -88,7 +90,7 @@ python app.py
 ```
 
 ### Option B: Run the Full End-to-End Pipeline Script
-Executes the entire implementation pipeline (Tasks 1 through 9 and test cases TC01–TC12) in sequence:
+Executes the entire implementation pipeline (Tasks 1 through 9 and test cases TC01–TC13) in sequence:
 ```bash
 python run_all.py
 ```
@@ -129,14 +131,14 @@ Executes the mandatory 4-scenario demonstration and writes annotated output imag
 python demo.py
 ```
 
-### Option F: Run Test Cases (TC01 - TC12)
+### Option F: Run Test Cases (TC01 - TC13)
 ```bash
 python test_cases/test_modules.py
 ```
 
 ---
 
-## 5. Functional Testing Results (TC01 - TC12)
+## 5. Functional Testing Results (TC01 - TC13)
 
 | Test ID | Test Description | Input / Action | Expected Result | Actual Result | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -146,9 +148,18 @@ python test_cases/test_modules.py
 | **TC04** | Generate feature vectors | Input face tensor | 128-dimensional vector produced | Shape $(128,)$ float32 vector | **PASS** |
 | **TC05** | Calculate Euclidean distance | Vector pair $(v_1, v_2)$ | Single distance score per image pair | Distance calculated correctly | **PASS** |
 | **TC06** | Train Siamese model | 15 Epochs, batch size 128 | Loss & accuracy recorded, `.h5` saved | `siamese_nn.h5` saved successfully | **PASS** |
-| **TC07** | Detect a face | Face portrait | Haar Cascade bounding box generated | Bounding box $(x, y, w, h)$ returned | **PASS** |
+| **TC07** | Detect a face | Face portrait | Verified Haar Cascade bounding box generated | Bounding box $(x, y, w, h)$ returned | **PASS** |
 | **TC08** | Register a new user | Face embedding & user info | Record stored in database | User record and vector saved in SQLite | **PASS** |
 | **TC09** | Recognise registered user | Registered user image | User recognised successfully ($d < T$) | User identified ($d=0.0034 < T$) | **PASS** |
 | **TC10** | Test an unknown user | Unregistered face image | Unknown user displayed ($d \ge T$) | Unknown user displayed ($d=3.506 \ge T$) | **PASS** |
 | **TC11** | No face in webcam frame | Blank / uniform frame | Appropriate message displayed | Zero faces detected, message shown | **PASS** |
 | **TC12** | Multiple faces in frame | Dual-face stitched frame | System handles multiple detections | Both faces detected and boxed | **PASS** |
+| **TC13** | Reject repetitive pattern | Wall-like repeating pattern | No face box is returned | Pattern rejected by dual-cascade verification | **PASS** |
+
+---
+
+## 6. Live Webcam Recognition Result
+
+The GUI recognized the enrolled face during a live webcam test. At a threshold of **0.70**, the observed distance was **0.68**, so the enrolled user was recognized and displayed with a green bounding box.
+
+![Live webcam recognition result](screenshots/face-recognition-result.png)
