@@ -18,12 +18,4 @@ This repository contains the Machine Learning Practice with Python (MLPWP) lab a
 - `lab_assignment_5/` - IMDb sentiment classification notebook and dependencies.
 - `lab_assignment_6/` - Siamese face recognition system, source code, notebook, report, tests, and screenshots.
 
-## Assignment 6 Quick Start
-
-```bash
-cd lab_assignment_6
-pip install -r requirements.txt
-python run_all.py
-```
-
 For detailed usage and project documentation, see [Assignment 6 README](lab_assignment_6/README.md).
