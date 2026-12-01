@@ -1,0 +1,29 @@
+# MLPWP Lab Assignments
+
+This repository contains the Machine Learning Practice with Python (MLPWP) lab assignments completed as part of the course.
+
+## Assignment Index
+
+| Assignment | Topic | Repository |
+| --- | --- | --- |
+| Assignment 1 | Diabetes Prediction using MLP | [View repository](https://github.com/Tribhuwansingh2023/diabetes-mlp-prediction) |
+| Assignment 2 | NYC Taxi Fare Prediction using DNN | [View repository](https://github.com/Tribhuwansingh2023/nyc-taxi-fare-prediction-dnn) |
+| Assignment 3 | Cats vs. Dogs Image Classification | [View repository](https://github.com/Tribhuwansingh2023/cats-vs-dogs-image-classification) |
+| Assignment 4 | MNIST Image Denoising using Autoencoders | [View repository](https://github.com/Tribhuwansingh2023/mnist-image-denoising-autoencoders) |
+| Assignment 5 | IMDb Sentiment Classification using Recurrent Neural Networks | [Open notebook](lab_assignment_5/lab_assignment_5.ipynb) |
+| Assignment 6 | Siamese Neural Network-Based Face Recognition System | [Open assignment](lab_assignment_6/) |
+
+## Repository Structure
+
+- `lab_assignment_5/` - IMDb sentiment classification notebook and dependencies.
+- `lab_assignment_6/` - Siamese face recognition system, source code, notebook, report, tests, and screenshots.
+
+## Assignment 6 Quick Start
+
+```bash
+cd lab_assignment_6
+pip install -r requirements.txt
+python run_all.py
+```
+
+For detailed usage and project documentation, see [Assignment 6 README](lab_assignment_6/README.md).

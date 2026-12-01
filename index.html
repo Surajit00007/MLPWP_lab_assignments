@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLPWP Lab Assignments</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f4f7fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --primary: #3157d5;
+      --border: #dfe5ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    main {
+      width: min(1100px, calc(100% - 32px));
+      margin: 48px auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 42px);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(28, 39, 69, 0.07);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th,
+    td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #edf2ff;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #f8faff;
+    }
+
+    a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .assignment {
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MLPWP Lab Assignments</h1>
+      <p>Machine Learning Practice with Python - Assignment Index</p>
+    </header>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Assignment</th>
+            <th>Topic</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="assignment">Assignment 1</td>
+            <td>Diabetes Prediction using MLP</td>
+            <td><a href="https://github.com/Tribhuwansingh2023/diabetes-mlp-prediction" target="_blank" rel="noopener noreferrer">View Repository</a></td>
+          </tr>
+          <tr>
+            <td class="assignment">Assignment 2</td>
+            <td>NYC Taxi Fare Prediction using DNN</td>
+            <td><a href="https://github.com/Tribhuwansingh2023/nyc-taxi-fare-prediction-dnn" target="_blank" rel="noopener noreferrer">View Repository</a></td>
+          </tr>
+          <tr>
+            <td class="assignment">Assignment 3</td>
+            <td>Cats vs. Dogs Image Classification</td>
+            <td><a href="https://github.com/Tribhuwansingh2023/cats-vs-dogs-image-classification" target="_blank" rel="noopener noreferrer">View Repository</a></td>
+          </tr>
+          <tr>
+            <td class="assignment">Assignment 4</td>
+            <td>MNIST Image Denoising using Autoencoders</td>
+            <td><a href="https://github.com/Tribhuwansingh2023/mnist-image-denoising-autoencoders" target="_blank" rel="noopener noreferrer">View Repository</a></td>
+          </tr>
+          <tr>
+            <td class="assignment">Assignment 5</td>
+            <td>IMDb Sentiment Classification using Recurrent Neural Networks</td>
+            <td><a href="lab_assignment_5/lab_assignment_5.ipynb">Open Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="assignment">Assignment 6</td>
+            <td>Siamese Neural Network-Based Face Recognition System</td>
+            <td><a href="lab_assignment_6/">Open Assignment</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <a href="README.md">View project README</a>
+    </footer>
+  </main>
+</body>
+</html>
