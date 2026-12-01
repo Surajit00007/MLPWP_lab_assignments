@@ -2,6 +2,8 @@
 
 This repository contains the Machine Learning Practice with Python (MLPWP) lab assignments completed as part of the course.
 
+Assignments 1-4 are hosted on [Tribhuwansingh2023's GitHub](https://github.com/Tribhuwansingh2023), while Assignments 5-6 are available in [Surajit00007's repository](https://github.com/Surajit00007/MLPWP_lab_assignments).
+
 ## Assignment Index
 
 | Assignment | Topic | Repository |
